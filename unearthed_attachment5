@@ -1,0 +1,56 @@
+from pybricks.hubs import PrimeHub
+from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor, ForceSensor
+from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
+from pybricks.robotics import DriveBase
+from pybricks.tools import wait, StopWatch
+
+
+hub = PrimeHub()
+left_gear = Motor(Port.C, Direction.COUNTERCLOCKWISE)
+right_gear = Motor(Port.D, Direction.CLOCKWISE)
+left_wheel = Motor(Port.A, Direction.COUNTERCLOCKWISE)
+right_wheel = Motor(Port.B, Direction.CLOCKWISE)
+drive_base = DriveBase(left_wheel, right_wheel, 68, 150)
+
+
+hub.speaker.beep(frequency=500)
+
+
+left_gear.reset_angle(0)
+right_gear.reset_angle(0)
+
+
+drive_base.use_gyro(True)
+# drive_base.settings(500, 800, 400, 400) #1500 as the max acc rate
+drive_base.settings(500, 480, 300, 300)
+drive_base.straight(388, then=Stop.BRAKE) # Go to the field
+wait(300)
+right_gear.run_time(100, 600) # Put down the claw
+for _ in range(3):
+   left_gear.run_time(-3500, 1200) # Smash Silo 3 times
+   wait(500)
+   left_gear.run_time(4000, 1600)
+   wait(500)
+
+
+drive_base.straight(108, then=Stop.BRAKE) # Go to the field
+drive_base.use_gyro(False)
+drive_base.turn(54) # Turn towards the Forge. 51 no, 52 yes, 53 yes, 54 no
+drive_base.settings(100, 100, 400, 400)
+drive_base.straight(230) # Fit into the Forge slowly
+drive_base.settings(100, 100, 400, 400)
+right_gear.run_time(100, 2300) # Grab Heavy Lifting
+right_gear.run_time(-200, 1100) # Raise Heavy Lifting
+drive_base.straight(-15) # Backward to relax a bit
+left_gear.run_time(-3000, 1700) # Receive stones
+wait(2000)
+left_gear.run_time(3000, 1000) # Raise the hammer
+drive_base.straight(-100) # Leave the Forge
+drive_base.turn(-30) # Flip the market
+drive_base.turn(15)
+drive_base.settings(800, 800, 600, 400)
+drive_base.arc(150, angle=-40, then=Stop.BRAKE) # Go home
+drive_base.straight(-330)
+
+
+
